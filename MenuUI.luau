@@ -4,6 +4,7 @@ local RS = game:GetService("ReplicatedStorage")
 local Input = game:GetService("UserInputService")
 local SocialService = game:GetService("SocialService")
 local player = Players.LocalPlayer
+local mobile = Input.TouchEnabled and not Input.KeyboardEnabled
 local meta = RS:WaitForChild("Meta")
 local Shop = require(RS:WaitForChild("Shop"))
 local world = workspace:WaitForChild("Midnight Circuit")
@@ -385,7 +386,8 @@ local function refresh()
 	local home = (mode == "Lobby" or mode == "Results" or mode == "Queue") and not cinematic
 	row.Visible = home
 	replayBtn.Visible = player:GetAttribute("HasReplay") == true
-	emoteBar.Visible = (mode == "Race" or mode == "Free" or mode == "Finish") and not cinematic
+	-- phones: no emote buttons, the screen is needed for the driving controls
+	emoteBar.Visible = not mobile and (mode == "Race" or mode == "Free" or mode == "Finish") and not cinematic
 	coinBox.Visible = not cinematic or player:GetAttribute("Mode") ~= "Race"
 	if not home then shop.Visible, lob.Visible, daily.Visible = false, false, false end
 end
